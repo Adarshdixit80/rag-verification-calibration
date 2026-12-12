@@ -1,0 +1,10 @@
+{
+  "full_model_with_evidence": {
+    "accuracy": 0.627147766323024,
+    "macro_f1": 0.5669449825981107
+  },
+  "trained_without_evidence": {
+    "accuracy": 0.7216494845360825,
+    "macro_f1": 0.4816940431426875
+  }
+}

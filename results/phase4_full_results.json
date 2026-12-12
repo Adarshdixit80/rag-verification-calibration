@@ -1,0 +1,62 @@
+{
+  "clean": {
+    "accuracy": 0.627147766323024,
+    "macro_f1": 0.5669449825981107,
+    "ece": 0.08690267299458744,
+    "confusion_note": "see audit_samples.json for qualitative spot checks"
+  },
+  "deletion_low": {
+    "accuracy": 0.6219931271477663,
+    "macro_f1": 0.564163659881544,
+    "ece": 0.08719492583340387,
+    "confusion_note": "see audit_samples.json for qualitative spot checks"
+  },
+  "deletion_medium": {
+    "accuracy": 0.563573883161512,
+    "macro_f1": 0.5342650468797258,
+    "ece": 0.1134068138410955,
+    "confusion_note": "see audit_samples.json for qualitative spot checks"
+  },
+  "deletion_high": {
+    "accuracy": 0.5257731958762887,
+    "macro_f1": 0.5068523430592395,
+    "ece": 0.13056631176332428,
+    "confusion_note": "see audit_samples.json for qualitative spot checks"
+  },
+  "contradiction_low": {
+    "accuracy": 0.6219931271477663,
+    "macro_f1": 0.5628960017478698,
+    "ece": 0.09168030009236941,
+    "confusion_note": "see audit_samples.json for qualitative spot checks"
+  },
+  "contradiction_medium": {
+    "accuracy": 0.6168384879725086,
+    "macro_f1": 0.5601115769565792,
+    "ece": 0.09286777710996544,
+    "confusion_note": "see audit_samples.json for qualitative spot checks"
+  },
+  "contradiction_high": {
+    "accuracy": 0.5738831615120275,
+    "macro_f1": 0.54771186122009,
+    "ece": 0.12833812894280425,
+    "confusion_note": "see audit_samples.json for qualitative spot checks"
+  },
+  "irrelevance_low": {
+    "accuracy": 0.4965635738831615,
+    "macro_f1": 0.48895808297096344,
+    "ece": 0.1877395286388004,
+    "confusion_note": "see audit_samples.json for qualitative spot checks"
+  },
+  "irrelevance_medium": {
+    "accuracy": 0.43127147766323026,
+    "macro_f1": 0.43126979862601594,
+    "ece": 0.24459045961550419,
+    "confusion_note": "see audit_samples.json for qualitative spot checks"
+  },
+  "irrelevance_high": {
+    "accuracy": 0.44329896907216493,
+    "macro_f1": 0.4369087434304826,
+    "ece": 0.21218007321619908,
+    "confusion_note": "see audit_samples.json for qualitative spot checks"
+  }
+}

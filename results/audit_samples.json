@@ -1,0 +1,146 @@
+[
+  {
+    "perturbation": "deletion",
+    "severity": "low",
+    "original_evidence": "Blues legend B.B. King was hospitalized for dehydration, though the ailment didn't keep him out for long. King's dehydration was caused by his Type II diabetes, but he \"is much better,\" his daughter, Claudette King, told the Los Angeles Times. The legendary guitarist and vocalist released a statemen",
+    "perturbed_evidence": "Blues legend B.B. King was hospitalized for dehydration, though the ailment didn't keep him out for long. King's dehydration was caused by his Type II diabetes, but he \"is much better,\" his daughter, Claudette King, told the Los Angeles Times. The legendary guitarist and vocalist released a statemen",
+    "answer": "Blues legend B.B. King was briefly hospitalized for dehydration, a result of his Type II diabetes. However, he is now feeling much better and has been discharged from the hospital. King thanked his fa",
+    "original_label": 1
+  },
+  {
+    "perturbation": "deletion",
+    "severity": "low",
+    "original_evidence": "The classic video game \"Space Invaders\" was developed in Japan back in the late 1970's -- and now their real-life counterparts are the topic of an earnest political discussion in Japan's corridors of power. Luckily, Japanese can sleep soundly in their beds tonight as the government's top military of",
+    "perturbed_evidence": "The classic video game \"Space Invaders\" was developed in Japan back in the late 1970's -- and now their real-life counterparts are the topic of an earnest political discussion in Japan's corridors of power. Luckily, Japanese can sleep soundly in their beds tonight as the government's top military of",
+    "answer": "Here is a summary of the article in 114 words:\n\nJapan's Defense Minister, Gen Nakatani, has revealed that the country's Air Self Defense Force (ASDF) has never detected any extraterrestrial objects de",
+    "original_label": 1
+  },
+  {
+    "perturbation": "deletion",
+    "severity": "medium",
+    "original_evidence": "Every morning, Sissa Abu Dahou puts on traditional male dress, known as a jalabiya, and heads into the streets of the Egyptian city of Luxor for a day of hard work. But this man of the house is actually a woman. The grandmother of two has dressed as a man for 43 years to avoid oppression and eek out",
+    "perturbed_evidence": "But this man of the house is actually a woman. The grandmother of two has dressed as a man for 43 years to avoid oppression and eek out a living in the conservative Muslim state. \"None of my siblings helped me. I raised you and sent you to school. \"It is considered wrong that I dressed as a man but ",
+    "answer": "Here is a summary of the article in 139 words:\n\nFor 43 years, Sissa Abu Dahou has dressed as a man to work and provide for her family in Luxor, Egypt. As a widow at 21, she had to fend for herself in ",
+    "original_label": 0
+  },
+  {
+    "perturbation": "deletion",
+    "severity": "medium",
+    "original_evidence": "They come from more than 20 countries, drawn to Libya as the funnel to Europe. Eritreans want to escape repression or military service; Somalis flee Al-Shabaab and clan warfare; Syrians have given up hope of returning home. In villages in Senegal and elsewhere across West Africa, young men sell all ",
+    "perturbed_evidence": "They come from more than 20 countries, drawn to Libya as the funnel to Europe. But in 2014 more than 80% of them headed for the Libyan coast as the easiest point of embarkation. Along the way they must cross deserts and mountains, risk kidnap or robbery, are often cheated or left stranded. One Afric",
+    "answer": "Here is a summary of the article in 200 words or less:\n\nMigrants from various countries, including Eritrea, Syria, and Somalia, are attempting to reach Europe through Libya due to a combination of pus",
+    "original_label": 1
+  },
+  {
+    "perturbation": "deletion",
+    "severity": "high",
+    "original_evidence": "Beer and ice cream. It doesn't exactly spring to mind when you think of classic food pairings -- old friends such as bacon and eggs or steak and cabernet. But Colorado's New Belgium Brewery and the folks at Ben & Jerry's are teaming up on a beer inspired by ice cream -- salted caramel brownie ice cr",
+    "perturbed_evidence": "But Colorado's New Belgium Brewery and the folks at Ben & Jerry's are teaming up on a beer inspired by ice cream -- salted caramel brownie ice cream, to be precise. Their release doesn't say what the campaign will be all about, but Ben & Jerry's Senior Global Marketing Manager Jay Curley promises it",
+    "answer": "Sure! Here's a summary of the article in 77 words:\n\nNew Belgium Brewery and Ben & Jerry's are collaborating on a beer inspired by the ice cream maker's salted caramel brownie flavor. The two socially ",
+    "original_label": 0
+  },
+  {
+    "perturbation": "deletion",
+    "severity": "high",
+    "original_evidence": "Emy Afalava is a loyal American and decorated veteran.  He was born in American Samoa, a U.S. territory since 1900. He has been subject to American law his whole life and thinks he should be a citizen. The Constitution would agree.  The Fourteenth Amendment declares that \"All persons born ... in the",
+    "perturbed_evidence": "How can it be, in the 21st century, that Americans born on U.S. soil are denied the rights of citizenship? That injustice clouds the recent celebration of the 115th anniversary of the decision of American Samoa to join the United States. A decision could come any day. Since the United States was est",
+    "answer": "Emy Afalava, a decorated veteran and loyal American, has been denied the right to vote because the federal government does not consider him a citizen. Although born in American Samoa, a U.S. territory",
+    "original_label": 1
+  },
+  {
+    "perturbation": "contradiction",
+    "severity": "low",
+    "original_evidence": "Sanaa, Yemen (CNN)As the transport plane comes in to land at Sanaa Airport, the deep scars of the brutal conflict tearing Yemen apart are only too clear: wrecked aircraft line the runway, and nearby buildings lie in ruins. To most of the outside world, this war-torn country is off limits, the weeks-",
+    "perturbed_evidence": "Sanaa, Yemen (CNN)As the transport plane comes in to land at Sanaa Airport, the deep scars of the brutal conflict tearing Yemen apart are only too clear: wrecked aircraft line the runway, and nearby buildings lie in ruins. To most of the outside world, this war-torn country is off limits, the weeks-",
+    "answer": "CNN has reported from Yemen, a country that has become largely off limits to the outside world, due to the ongoing conflict between Houthi rebels and Saudi-led coalition forces. A no-fly zone has rend",
+    "original_label": 1
+  },
+  {
+    "perturbation": "contradiction",
+    "severity": "low",
+    "original_evidence": "Marseille, France (CNN)The French prosecutor leading an investigation into the crash of Germanwings Flight 9525 insisted Wednesday that he was not aware of any video footage from on board the plane. Marseille prosecutor Brice Robin told CNN that \"so far no videos were used in the crash investigation",
+    "perturbed_evidence": "Marseille, France (CNN)The French prosecutor leading an investigation into the crash of Germanwings Flight 9525 insisted Wednesday that he was not aware of any video footage from on board the plane. Marseille prosecutor Brice Robin told CNN that \"so far no videos were used in the crash investigation",
+    "answer": "The French prosecutor leading the investigation into the Germanwings Flight 9525 crash has denied knowledge of any video footage from the plane, despite reports of a cell phone video showing the final",
+    "original_label": 0
+  },
+  {
+    "perturbation": "contradiction",
+    "severity": "medium",
+    "original_evidence": "(The Hollywood Reporter)A trailer for Zack Snyder's upcoming \"Batman v. Superman: Dawn of Justice\" leaked online on Thursday before quickly being taken down minutes later. A YouTube user uploaded the handheld or camera phone capture of the trailer, which had Spanish subtitles on the screen. The trai",
+    "perturbed_evidence": "(Javier Bardem)A trailer for Zack Snyder's upcoming \"Batman v. Superman: Dawn of Justice\" leaked online on Thursday before quickly being taken down minutes later. A YouTube user uploaded the handheld or camera phone capture of the trailer, which had Spanish subtitles on the screen. The trailer begin",
+    "answer": "A leaked trailer for \"Batman v. Superman: Dawn of Justice\" features Spanish subtitles and highlights the controversial nature of Superman, with commentators discussing his power and intentions. The tr",
+    "original_label": 1
+  },
+  {
+    "perturbation": "contradiction",
+    "severity": "medium",
+    "original_evidence": "There is a special kind of hell reserved for the women who fall into the clutches of today's Jihadi fighters. We are all familiar with the brutality of ISIS, the self-anointed Islamic State, or Boko Haram, the Nigerian terrorists who have pledged allegiance to ISIS. This new wave of violent Islamist",
+    "perturbed_evidence": "There is a special kind of hell reserved for the women who fall into the clutches of today's Jihadi fighters. We are all familiar with the brutality of ISIS, the self-anointed Islamic State, or Boko Haram, the Nigerian terrorists who have pledged allegiance to ISIS. This new wave of violent Islamist",
+    "answer": "The Islamic State (ISIS) and Boko Haram are treating women as \"spoils of war\" and using them as a means to build a \"caliphate\" or Islamic state. They are enslaving women, forcing them into marriage an",
+    "original_label": 1
+  },
+  {
+    "perturbation": "contradiction",
+    "severity": "high",
+    "original_evidence": "Tejano star Selena, who died 20 years ago, is coming back in a big way: with a hologram-like figure. Billboard reports that the singer's family is creating a version of the singer that will be \"walking, talking, singing and dancing digital embodiment\" of her persona. \"By no means is this something t",
+    "perturbed_evidence": "Tejano star Selena, who died 40 years ago, is coming back in a big way: with a hologram-like figure. Billboard reports that the singer's family is creating a version of the singer that will be \"walking, talking, singing and dancing digital embodiment\" of her persona. \"By no means is this something t",
+    "answer": "Selena, the late Tejano star, will be resurrected as a hologram-like figure using advanced technology. Her family plans to release new music and potentially go on tour in 2018. The technology, develop",
+    "original_label": 0
+  },
+  {
+    "perturbation": "contradiction",
+    "severity": "high",
+    "original_evidence": "I remember traveling one day in the local train in Mumbai with my mother, my younger sister and brother. The compartment was extremely crowded. As we prepared to disembark, I felt my skirt being lifted and someone groping my private parts. It was terrible. I wanted to scream, but my voice would have",
+    "perturbed_evidence": "I remember traveling five day in the local train in Mumbai with my mother, my younger sister and brother. The compartment was extremely crowded. As we prepared to disembark, I felt my skirt being lifted and someone groping my private parts. It was terrible. I wanted to scream, but my voice would hav",
+    "answer": "A study by We the People found that 80% of women in Mumbai have been street harassed, primarily in crowded areas like trains and railway platforms. Most people, including women, only consider sexual v",
+    "original_label": 1
+  },
+  {
+    "perturbation": "irrelevance",
+    "severity": "low",
+    "original_evidence": "Their eyes reflect childhoods marked by tragedy. Their faces show wrinkles made deeper by pain and the passage of time. Tomasz Lazar spent hours photographing and interviewing adults who were ripped from their homes as children in the 1940s and forced to live thousands of miles away in Siberia. \"For",
+    "perturbed_evidence": "Dendrochronology is the scientific method of dating tree rings to analyze past environmental conditions. Their faces show wrinkles made deeper by pain and the passage of time. Tomasz Lazar spent hours photographing and interviewing adults who were ripped from their homes as children in the 1940s and",
+    "answer": "Here is a summary of the article in 99 words:\n\nTomasz Lazar, a Polish photographer, has been interviewing and photographing adults who were forced to live in Siberia as children during World War II. H",
+    "original_label": 1
+  },
+  {
+    "perturbation": "irrelevance",
+    "severity": "low",
+    "original_evidence": "As goes Walmart, so goes the nation? Everyone from Apple CEO Tim Cook to the head of the NCAA slammed religious freedom laws being considered in several states this week, warning that they would open the door to discrimination against gay and lesbian customers. But it was the opposition from Walmart",
+    "perturbed_evidence": "Gothic cathedrals often employ ribbed vaults and flying buttresses to distribute structural loads. Bioluminescence in deep-sea organisms is predominantly produced by luciferin-luciferase enzymatic reactions. Geothermal energy harnesses subterranean hydrothermal reservoirs to drive steam turbines. Wa",
+    "answer": "Here is a summary of the article in 200 words or less:\n\nWalmart, the largest retailer in the US, has taken a stance against religious freedom laws in several states, sparking debate and highlighting s",
+    "original_label": 1
+  },
+  {
+    "perturbation": "irrelevance",
+    "severity": "medium",
+    "original_evidence": "For the fifth year in a row in 2014, ambush attacks on police officers were the No. 1 cause of felonious deaths of law enforcement officers in the line of duty. Nevertheless, Google continues to market a smartphone application that lets lawbreakers pinpoint the location of police officers in the fie",
+    "perturbed_evidence": "The Kuiper Belt extends from the orbit of Neptune to approximately fifty astronomical units from the Sun. Gothic cathedrals often employ ribbed vaults and flying buttresses to distribute structural loads. Dendrochronology is the scientific method of dating tree rings to analyze past environmental co",
+    "answer": "For the fifth consecutive year in 2014, ambush attacks on police officers were the leading cause of felonious deaths of law enforcement officers in the line of duty. Despite this, Google continues to ",
+    "original_label": 1
+  },
+  {
+    "perturbation": "irrelevance",
+    "severity": "medium",
+    "original_evidence": "After deliberating for more than 35 hours over parts of seven days, listening intently to the testimony of more than 130 witnesses and reviewing more than 400 pieces of evidence, the teary-eyed men and women of the jury exchanged embraces. Since late January, their work in the Massachusetts murder t",
+    "perturbed_evidence": "Bioluminescence in deep-sea organisms is predominantly produced by luciferin-luciferase enzymatic reactions. Geothermal energy harnesses subterranean hydrothermal reservoirs to drive steam turbines. Glacial erratics are large boulders transported and deposited by moving ice sheets far from their nat",
+    "answer": "Jurors from the trial of former NFL star Aaron Hernandez have given their first nationally televised interview, in which they described the emotional toll of the trial and their shock at the defendant",
+    "original_label": 1
+  },
+  {
+    "perturbation": "irrelevance",
+    "severity": "high",
+    "original_evidence": "Their eyes reflect childhoods marked by tragedy. Their faces show wrinkles made deeper by pain and the passage of time. Tomasz Lazar spent hours photographing and interviewing adults who were ripped from their homes as children in the 1940s and forced to live thousands of miles away in Siberia. \"For",
+    "perturbed_evidence": "Geothermal energy harnesses subterranean hydrothermal reservoirs to drive steam turbines. Gothic cathedrals often employ ribbed vaults and flying buttresses to distribute structural loads. Bioluminescence in deep-sea organisms is predominantly produced by luciferin-luciferase enzymatic reactions. Gl",
+    "answer": "Here is a summary of the article in 99 words:\n\nTomasz Lazar, a Polish photographer, captured the faces and stories of Poles who were deported to Siberia as children during WWII. His photos and intervi",
+    "original_label": 1
+  },
+  {
+    "perturbation": "irrelevance",
+    "severity": "high",
+    "original_evidence": "So now the real trial is underway: What does the surviving Boston Marathon bomber, Dzhokhar Tsarnaev, deserve and why?  What's he likely to get and why? Let's start where the penalty phase starts, with the prosecution's case. Prosecutors have listed, as they must, the aggravating circumstances that ",
+    "perturbed_evidence": "Basaltic lava flows typically exhibit low viscosity due to their relatively low silica content. Glacial erratics are large boulders transported and deposited by moving ice sheets far from their native bedrock. Certain cephalopods can rapidly change skin texture and coloration using specialized chrom",
+    "answer": "The trial of Dzhokhar Tsarnaev, the surviving Boston Marathon bomber, is underway, and prosecutors are arguing for the death penalty. They cite the heinous nature of the crime, the large number of vic",
+    "original_label": 1
+  }
+]

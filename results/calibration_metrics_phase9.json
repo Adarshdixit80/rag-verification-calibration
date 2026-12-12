@@ -1,0 +1,42 @@
+{
+  "clean": {
+    "brier_score": 0.2244,
+    "nll": 0.6366
+  },
+  "deletion_low": {
+    "brier_score": 0.224,
+    "nll": 0.6355
+  },
+  "deletion_medium": {
+    "brier_score": 0.2526,
+    "nll": 0.7003
+  },
+  "deletion_high": {
+    "brier_score": 0.261,
+    "nll": 0.7185
+  },
+  "contradiction_low": {
+    "brier_score": 0.2259,
+    "nll": 0.6397
+  },
+  "contradiction_medium": {
+    "brier_score": 0.2289,
+    "nll": 0.6465
+  },
+  "contradiction_high": {
+    "brier_score": 0.2448,
+    "nll": 0.68
+  },
+  "irrelevance_low": {
+    "brier_score": 0.2926,
+    "nll": 0.7909
+  },
+  "irrelevance_medium": {
+    "brier_score": 0.3233,
+    "nll": 0.858
+  },
+  "irrelevance_high": {
+    "brier_score": 0.3103,
+    "nll": 0.8276
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "random_guess": {
+    "accuracy": 0.5137457044673539,
+    "macro_f1": 0.48433170633963984
+  },
+  "majority_class": {
+    "accuracy": 0.7508591065292096,
+    "macro_f1": 0.42885181550539747
+  },
+  "tfidf_cosine_similarity": {
+    "accuracy": 0.7491408934707904,
+    "macro_f1": 0.42829076620825146
+  },
+  "our_verifier_deberta_v3": {
+    "accuracy": 0.627147766323024,
+    "macro_f1": 0.5669449825981107
+  }
+}

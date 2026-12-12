@@ -1,0 +1,5 @@
+{
+  "baseline": "Always Predict SUPPORTED",
+  "accuracy": 0.7508591065292096,
+  "macro_f1": 0.42885181550539747
+}
