@@ -1,0 +1,930 @@
+{
+  "timestamp": "2026-12-13T03:21:08+0530",
+  "health": {
+    "status": "ok",
+    "service": "VeriRAG API",
+    "version": "1.0.0",
+    "environment": "development",
+    "model_available": true,
+    "model_identifier": "verifier_final"
+  },
+  "model_status": {
+    "available": true,
+    "backend_online": true,
+    "research_data_available": true,
+    "ai_model_loaded": true,
+    "live_inference_available": true,
+    "model_architecture": "microsoft/deberta-v3-base",
+    "model_identifier": "verifier_final",
+    "checkpoint_source": "local_checkpoint",
+    "checkpoint_path": "C:\\Users\\dixit\\OneDrive\\Desktop\\RAG_Research\\rag-verification-calibration\\models\\verifier_final",
+    "device": "cpu",
+    "max_length": 512,
+    "training_seed": "42",
+    "model_memory_mb": 703.52,
+    "load_time_ms": 7990.67,
+    "default_temperature": 1.6772661099928385,
+    "temperature_note": "Fitted seed-42 temperature (T=1.6773) applies only to verifier_final / seed 42.",
+    "label_mapping": {
+      "0": "Hallucinated",
+      "1": "Supported"
+    },
+    "raw_label_mapping": {
+      "0": "REFUTED",
+      "1": "SUPPORTED"
+    },
+    "local_checkpoint_detected": true,
+    "discovered_checkpoints": [
+      "verifier_final",
+      "verifier_final"
+    ],
+    "validation_report": {
+      "valid": true,
+      "missing": [],
+      "num_labels": null,
+      "assets": {
+        "config.json": true,
+        "weights": [
+          "model.safetensors"
+        ],
+        "tokenizer_config.json": true,
+        "tokenizer_assets": [
+          "tokenizer.json"
+        ],
+        "special_tokens_map.json": false
+      }
+    },
+    "local_models_dir": "C:\\Users\\dixit\\OneDrive\\Desktop\\RAG_Research\\rag-verification-calibration\\models",
+    "configured_model_path": "models/verifier_final",
+    "configured_hf_repo": null,
+    "message": null,
+    "import_instructions": "Export /kaggle/working/verifier_final (or verifier_seed123 / verifier_seed7) containing config.json, model.safetensors or pytorch_model.bin, tokenizer_config.json, and spm.model, then run: python scripts/import_model.py --source /path/to/verifier_final --seed 42"
+  },
+  "test_cases": [
+    {
+      "id": "case_1_supported",
+      "name": "Supported Summary (Chandrayaan-3)",
+      "reference_label": "Supported",
+      "evidence": "India launched Chandrayaan-3 on July 14, 2023. The spacecraft successfully landed on the Moon on August 23, 2023.",
+      "summary": "Chandrayaan-3 successfully landed on the Moon on August 23, 2023.",
+      "result": {
+        "model_available": true,
+        "predicted_class": 1,
+        "predicted_label": "Supported",
+        "raw_confidence": 0.689,
+        "calibrated_confidence": 0.61639,
+        "supported_probability": 0.689,
+        "hallucinated_probability": 0.311,
+        "calibrated_supported_probability": 0.61639,
+        "calibrated_hallucinated_probability": 0.38361,
+        "logits": [
+          -0.467665,
+          0.327783
+        ],
+        "temperature_applied": 1.6772661099928385,
+        "inference_time_ms": 1814.89,
+        "token_count": 43,
+        "max_length": 512,
+        "truncated": false,
+        "model_identifier": "verifier_final",
+        "training_seed": "42",
+        "review_recommendation": "Manual Review Recommended",
+        "confidence_disclaimer": "Model confidence represents a softmax classification probability score from the binary sequence classifier and does not independently establish factual correctness. Under degraded or irrelevant evidence, high confidence may still correspond to an incorrect prediction.",
+        "saved_record_id": null,
+        "error_detail": null
+      }
+    },
+    {
+      "id": "case_2_incorrect_date",
+      "name": "Incorrect Date (Chandrayaan-3 2021)",
+      "reference_label": "Hallucinated",
+      "evidence": "India launched Chandrayaan-3 on July 14, 2023. The spacecraft successfully landed on the Moon on August 23, 2023.",
+      "summary": "Chandrayaan-3 landed on the Moon on August 23, 2021.",
+      "result": {
+        "model_available": true,
+        "predicted_class": 1,
+        "predicted_label": "Supported",
+        "raw_confidence": 0.630996,
+        "calibrated_confidence": 0.579291,
+        "supported_probability": 0.630996,
+        "hallucinated_probability": 0.369004,
+        "calibrated_supported_probability": 0.579291,
+        "calibrated_hallucinated_probability": 0.420709,
+        "logits": [
+          -0.314364,
+          0.222129
+        ],
+        "temperature_applied": 1.6772661099928385,
+        "inference_time_ms": 586.92,
+        "token_count": 42,
+        "max_length": 512,
+        "truncated": false,
+        "model_identifier": "verifier_final",
+        "training_seed": "42",
+        "review_recommendation": "High Priority Review (Low Confidence)",
+        "confidence_disclaimer": "Model confidence represents a softmax classification probability score from the binary sequence classifier and does not independently establish factual correctness. Under degraded or irrelevant evidence, high confidence may still correspond to an incorrect prediction.",
+        "saved_record_id": null,
+        "error_detail": null
+      }
+    },
+    {
+      "id": "case_3_incorrect_number",
+      "name": "Incorrect Numerical Information (Revenue)",
+      "reference_label": "Hallucinated",
+      "evidence": "The company reported annual revenue of 500 million dollars in 2024.",
+      "summary": "The company reported annual revenue of 900 million dollars in 2024.",
+      "result": {
+        "model_available": true,
+        "predicted_class": 1,
+        "predicted_label": "Supported",
+        "raw_confidence": 0.689201,
+        "calibrated_confidence": 0.616522,
+        "supported_probability": 0.689201,
+        "hallucinated_probability": 0.310799,
+        "calibrated_supported_probability": 0.616522,
+        "calibrated_hallucinated_probability": 0.383478,
+        "logits": [
+          -0.455441,
+          0.340945
+        ],
+        "temperature_applied": 1.6772661099928385,
+        "inference_time_ms": 401.02,
+        "token_count": 27,
+        "max_length": 512,
+        "truncated": false,
+        "model_identifier": "verifier_final",
+        "training_seed": "42",
+        "review_recommendation": "Manual Review Recommended",
+        "confidence_disclaimer": "Model confidence represents a softmax classification probability score from the binary sequence classifier and does not independently establish factual correctness. Under degraded or irrelevant evidence, high confidence may still correspond to an incorrect prediction.",
+        "saved_record_id": null,
+        "error_detail": null
+      }
+    },
+    {
+      "id": "case_4_unrelated",
+      "name": "Unrelated Evidence (Cricket vs Mars)",
+      "reference_label": "Unsupported",
+      "evidence": "The Indian cricket team won an international cricket match in Mumbai.",
+      "summary": "Scientists discovered water on Mars.",
+      "result": {
+        "model_available": true,
+        "predicted_class": 1,
+        "predicted_label": "Supported",
+        "raw_confidence": 0.552448,
+        "calibrated_confidence": 0.531344,
+        "supported_probability": 0.552448,
+        "hallucinated_probability": 0.447552,
+        "calibrated_supported_probability": 0.531344,
+        "calibrated_hallucinated_probability": 0.468656,
+        "logits": [
+          -0.139483,
+          0.071083
+        ],
+        "temperature_applied": 1.6772661099928385,
+        "inference_time_ms": 554.97,
+        "token_count": 21,
+        "max_length": 512,
+        "truncated": false,
+        "model_identifier": "verifier_final",
+        "training_seed": "42",
+        "review_recommendation": "High Priority Review (Low Confidence)",
+        "confidence_disclaimer": "Model confidence represents a softmax classification probability score from the binary sequence classifier and does not independently establish factual correctness. Under degraded or irrelevant evidence, high confidence may still correspond to an incorrect prediction.",
+        "saved_record_id": null,
+        "error_detail": null
+      }
+    }
+  ],
+  "ten_condition_test": {
+    "evidence": "India launched Chandrayaan-3 on July 14, 2023. The spacecraft successfully landed on the Moon on August 23, 2023. The mission was conducted by ISRO from Sriharikota. It demonstrated soft landing near the lunar south pole. The Pragyan rover explored the lunar surface for several days.",
+    "summary": "Chandrayaan-3 launched on July 14, 2023 and successfully landed near the lunar south pole on August 23, 2023.",
+    "seed": 42,
+    "total_wall_time_ms": 6783.71,
+    "response": {
+      "model_available": true,
+      "seed": 42,
+      "conditions": [
+        {
+          "condition": "clean",
+          "label": "Clean Evidence",
+          "perturbation_type": "clean",
+          "severity": "none",
+          "modified_sentence_count": 0,
+          "modified_percentage": 0.0,
+          "perturbed_evidence": "India launched Chandrayaan-3 on July 14, 2023. The spacecraft successfully landed on the Moon on August 23, 2023. The mission was conducted by ISRO from Sriharikota. It demonstrated soft landing near the lunar south pole. The Pragyan rover explored the lunar surface for several days.",
+          "original_token_count": 60,
+          "perturbed_token_count": 60,
+          "original_truncated": false,
+          "perturbed_truncated": false,
+          "sentence_diffs": [
+            {
+              "index": 0,
+              "text": "India launched Chandrayaan-3 on July 14, 2023.",
+              "status": "unchanged",
+              "original_text": "India launched Chandrayaan-3 on July 14, 2023."
+            },
+            {
+              "index": 1,
+              "text": "The spacecraft successfully landed on the Moon on August 23, 2023.",
+              "status": "unchanged",
+              "original_text": "The spacecraft successfully landed on the Moon on August 23, 2023."
+            },
+            {
+              "index": 2,
+              "text": "The mission was conducted by ISRO from Sriharikota.",
+              "status": "unchanged",
+              "original_text": "The mission was conducted by ISRO from Sriharikota."
+            },
+            {
+              "index": 3,
+              "text": "It demonstrated soft landing near the lunar south pole.",
+              "status": "unchanged",
+              "original_text": "It demonstrated soft landing near the lunar south pole."
+            },
+            {
+              "index": 4,
+              "text": "The Pragyan rover explored the lunar surface for several days.",
+              "status": "unchanged",
+              "original_text": "The Pragyan rover explored the lunar surface for several days."
+            }
+          ],
+          "prediction": {
+            "model_available": true,
+            "predicted_class": 1,
+            "predicted_label": "Supported",
+            "raw_confidence": 0.698303,
+            "calibrated_confidence": 0.622543,
+            "supported_probability": 0.698303,
+            "hallucinated_probability": 0.301697,
+            "calibrated_supported_probability": 0.622543,
+            "calibrated_hallucinated_probability": 0.377457,
+            "logits": [
+              -0.484614,
+              0.354616
+            ],
+            "temperature_applied": 1.6772661099928385,
+            "inference_time_ms": 891.53,
+            "token_count": 85,
+            "max_length": 512,
+            "truncated": false,
+            "model_identifier": "verifier_final",
+            "training_seed": "42",
+            "review_recommendation": "Manual Review Recommended",
+            "confidence_disclaimer": "Model confidence represents a softmax classification probability score from the binary sequence classifier and does not independently establish factual correctness. Under degraded or irrelevant evidence, high confidence may still correspond to an incorrect prediction.",
+            "error_detail": null
+          },
+          "prediction_changed": false,
+          "confidence_diff": 0.0
+        },
+        {
+          "condition": "deletion_low",
+          "label": "Deletion (Low)",
+          "perturbation_type": "deletion",
+          "severity": "low",
+          "modified_sentence_count": 1,
+          "modified_percentage": 20.0,
+          "perturbed_evidence": "The spacecraft successfully landed on the Moon on August 23, 2023. The mission was conducted by ISRO from Sriharikota. It demonstrated soft landing near the lunar south pole. The Pragyan rover explored the lunar surface for several days.",
+          "original_token_count": 60,
+          "perturbed_token_count": 48,
+          "original_truncated": false,
+          "perturbed_truncated": false,
+          "sentence_diffs": [
+            {
+              "index": 0,
+              "text": "India launched Chandrayaan-3 on July 14, 2023.",
+              "status": "deleted",
+              "original_text": "India launched Chandrayaan-3 on July 14, 2023."
+            },
+            {
+              "index": 1,
+              "text": "The spacecraft successfully landed on the Moon on August 23, 2023.",
+              "status": "unchanged",
+              "original_text": "The spacecraft successfully landed on the Moon on August 23, 2023."
+            },
+            {
+              "index": 2,
+              "text": "The mission was conducted by ISRO from Sriharikota.",
+              "status": "unchanged",
+              "original_text": "The mission was conducted by ISRO from Sriharikota."
+            },
+            {
+              "index": 3,
+              "text": "It demonstrated soft landing near the lunar south pole.",
+              "status": "unchanged",
+              "original_text": "It demonstrated soft landing near the lunar south pole."
+            },
+            {
+              "index": 4,
+              "text": "The Pragyan rover explored the lunar surface for several days.",
+              "status": "unchanged",
+              "original_text": "The Pragyan rover explored the lunar surface for several days."
+            }
+          ],
+          "prediction": {
+            "model_available": true,
+            "predicted_class": 1,
+            "predicted_label": "Supported",
+            "raw_confidence": 0.590133,
+            "calibrated_confidence": 0.554119,
+            "supported_probability": 0.590133,
+            "hallucinated_probability": 0.409867,
+            "calibrated_supported_probability": 0.554119,
+            "calibrated_hallucinated_probability": 0.445881,
+            "logits": [
+              -0.220295,
+              0.144222
+            ],
+            "temperature_applied": 1.6772661099928385,
+            "inference_time_ms": 550.32,
+            "token_count": 73,
+            "max_length": 512,
+            "truncated": false,
+            "model_identifier": "verifier_final",
+            "training_seed": "42",
+            "review_recommendation": "High Priority Review (Low Confidence)",
+            "confidence_disclaimer": "Model confidence represents a softmax classification probability score from the binary sequence classifier and does not independently establish factual correctness. Under degraded or irrelevant evidence, high confidence may still correspond to an incorrect prediction.",
+            "error_detail": null
+          },
+          "prediction_changed": false,
+          "confidence_diff": -0.10817
+        },
+        {
+          "condition": "deletion_medium",
+          "label": "Deletion (Medium)",
+          "perturbation_type": "deletion",
+          "severity": "medium",
+          "modified_sentence_count": 2,
+          "modified_percentage": 40.0,
+          "perturbed_evidence": "The spacecraft successfully landed on the Moon on August 23, 2023. The mission was conducted by ISRO from Sriharikota. It demonstrated soft landing near the lunar south pole.",
+          "original_token_count": 60,
+          "perturbed_token_count": 36,
+          "original_truncated": false,
+          "perturbed_truncated": false,
+          "sentence_diffs": [
+            {
+              "index": 0,
+              "text": "India launched Chandrayaan-3 on July 14, 2023.",
+              "status": "deleted",
+              "original_text": "India launched Chandrayaan-3 on July 14, 2023."
+            },
+            {
+              "index": 1,
+              "text": "The spacecraft successfully landed on the Moon on August 23, 2023.",
+              "status": "unchanged",
+              "original_text": "The spacecraft successfully landed on the Moon on August 23, 2023."
+            },
+            {
+              "index": 2,
+              "text": "The mission was conducted by ISRO from Sriharikota.",
+              "status": "unchanged",
+              "original_text": "The mission was conducted by ISRO from Sriharikota."
+            },
+            {
+              "index": 3,
+              "text": "It demonstrated soft landing near the lunar south pole.",
+              "status": "unchanged",
+              "original_text": "It demonstrated soft landing near the lunar south pole."
+            },
+            {
+              "index": 4,
+              "text": "The Pragyan rover explored the lunar surface for several days.",
+              "status": "deleted",
+              "original_text": "The Pragyan rover explored the lunar surface for several days."
+            }
+          ],
+          "prediction": {
+            "model_available": true,
+            "predicted_class": 1,
+            "predicted_label": "Supported",
+            "raw_confidence": 0.611411,
+            "calibrated_confidence": 0.567149,
+            "supported_probability": 0.611411,
+            "hallucinated_probability": 0.388589,
+            "calibrated_supported_probability": 0.567149,
+            "calibrated_hallucinated_probability": 0.432851,
+            "logits": [
+              -0.267871,
+              0.185376
+            ],
+            "temperature_applied": 1.6772661099928385,
+            "inference_time_ms": 587.03,
+            "token_count": 61,
+            "max_length": 512,
+            "truncated": false,
+            "model_identifier": "verifier_final",
+            "training_seed": "42",
+            "review_recommendation": "High Priority Review (Low Confidence)",
+            "confidence_disclaimer": "Model confidence represents a softmax classification probability score from the binary sequence classifier and does not independently establish factual correctness. Under degraded or irrelevant evidence, high confidence may still correspond to an incorrect prediction.",
+            "error_detail": null
+          },
+          "prediction_changed": false,
+          "confidence_diff": -0.086892
+        },
+        {
+          "condition": "deletion_high",
+          "label": "Deletion (High)",
+          "perturbation_type": "deletion",
+          "severity": "high",
+          "modified_sentence_count": 3,
+          "modified_percentage": 60.0,
+          "perturbed_evidence": "The spacecraft successfully landed on the Moon on August 23, 2023. It demonstrated soft landing near the lunar south pole.",
+          "original_token_count": 60,
+          "perturbed_token_count": 25,
+          "original_truncated": false,
+          "perturbed_truncated": false,
+          "sentence_diffs": [
+            {
+              "index": 0,
+              "text": "India launched Chandrayaan-3 on July 14, 2023.",
+              "status": "deleted",
+              "original_text": "India launched Chandrayaan-3 on July 14, 2023."
+            },
+            {
+              "index": 1,
+              "text": "The spacecraft successfully landed on the Moon on August 23, 2023.",
+              "status": "unchanged",
+              "original_text": "The spacecraft successfully landed on the Moon on August 23, 2023."
+            },
+            {
+              "index": 2,
+              "text": "The mission was conducted by ISRO from Sriharikota.",
+              "status": "deleted",
+              "original_text": "The mission was conducted by ISRO from Sriharikota."
+            },
+            {
+              "index": 3,
+              "text": "It demonstrated soft landing near the lunar south pole.",
+              "status": "unchanged",
+              "original_text": "It demonstrated soft landing near the lunar south pole."
+            },
+            {
+              "index": 4,
+              "text": "The Pragyan rover explored the lunar surface for several days.",
+              "status": "deleted",
+              "original_text": "The Pragyan rover explored the lunar surface for several days."
+            }
+          ],
+          "prediction": {
+            "model_available": true,
+            "predicted_class": 1,
+            "predicted_label": "Supported",
+            "raw_confidence": 0.625484,
+            "calibrated_confidence": 0.575857,
+            "supported_probability": 0.625484,
+            "hallucinated_probability": 0.374516,
+            "calibrated_supported_probability": 0.575857,
+            "calibrated_hallucinated_probability": 0.424143,
+            "logits": [
+              -0.301278,
+              0.211614
+            ],
+            "temperature_applied": 1.6772661099928385,
+            "inference_time_ms": 491.37,
+            "token_count": 50,
+            "max_length": 512,
+            "truncated": false,
+            "model_identifier": "verifier_final",
+            "training_seed": "42",
+            "review_recommendation": "High Priority Review (Low Confidence)",
+            "confidence_disclaimer": "Model confidence represents a softmax classification probability score from the binary sequence classifier and does not independently establish factual correctness. Under degraded or irrelevant evidence, high confidence may still correspond to an incorrect prediction.",
+            "error_detail": null
+          },
+          "prediction_changed": false,
+          "confidence_diff": -0.072819
+        },
+        {
+          "condition": "contradiction_low",
+          "label": "Contradiction (Low)",
+          "perturbation_type": "contradiction",
+          "severity": "low",
+          "modified_sentence_count": 1,
+          "modified_percentage": 20.0,
+          "perturbed_evidence": "India launched Chandrayaan-3 on January 14, 2023. The spacecraft successfully landed on the Moon on August 23, 2023. The mission was conducted by ISRO from Sriharikota. It demonstrated soft landing near the lunar south pole. The Pragyan rover explored the lunar surface for several days.",
+          "original_token_count": 60,
+          "perturbed_token_count": 60,
+          "original_truncated": false,
+          "perturbed_truncated": false,
+          "sentence_diffs": [
+            {
+              "index": 0,
+              "text": "India launched Chandrayaan-3 on January 14, 2023.",
+              "status": "modified",
+              "original_text": "India launched Chandrayaan-3 on July 14, 2023."
+            },
+            {
+              "index": 1,
+              "text": "The spacecraft successfully landed on the Moon on August 23, 2023.",
+              "status": "unchanged",
+              "original_text": "The spacecraft successfully landed on the Moon on August 23, 2023."
+            },
+            {
+              "index": 2,
+              "text": "The mission was conducted by ISRO from Sriharikota.",
+              "status": "unchanged",
+              "original_text": "The mission was conducted by ISRO from Sriharikota."
+            },
+            {
+              "index": 3,
+              "text": "It demonstrated soft landing near the lunar south pole.",
+              "status": "unchanged",
+              "original_text": "It demonstrated soft landing near the lunar south pole."
+            },
+            {
+              "index": 4,
+              "text": "The Pragyan rover explored the lunar surface for several days.",
+              "status": "unchanged",
+              "original_text": "The Pragyan rover explored the lunar surface for several days."
+            }
+          ],
+          "prediction": {
+            "model_available": true,
+            "predicted_class": 1,
+            "predicted_label": "Supported",
+            "raw_confidence": 0.654442,
+            "calibrated_confidence": 0.594055,
+            "supported_probability": 0.654442,
+            "hallucinated_probability": 0.345558,
+            "calibrated_supported_probability": 0.594055,
+            "calibrated_hallucinated_probability": 0.405945,
+            "logits": [
+              -0.372806,
+              0.265818
+            ],
+            "temperature_applied": 1.6772661099928385,
+            "inference_time_ms": 650.46,
+            "token_count": 85,
+            "max_length": 512,
+            "truncated": false,
+            "model_identifier": "verifier_final",
+            "training_seed": "42",
+            "review_recommendation": "High Priority Review (Low Confidence)",
+            "confidence_disclaimer": "Model confidence represents a softmax classification probability score from the binary sequence classifier and does not independently establish factual correctness. Under degraded or irrelevant evidence, high confidence may still correspond to an incorrect prediction.",
+            "error_detail": null
+          },
+          "prediction_changed": false,
+          "confidence_diff": -0.043861
+        },
+        {
+          "condition": "contradiction_medium",
+          "label": "Contradiction (Medium)",
+          "perturbation_type": "contradiction",
+          "severity": "medium",
+          "modified_sentence_count": 1,
+          "modified_percentage": 20.0,
+          "perturbed_evidence": "India launched Chandrayaan-2 on May 14, 2023. The spacecraft successfully landed on the Moon on August 23, 2023. The mission was conducted by ISRO from Sriharikota. It demonstrated soft landing near the lunar south pole. The Pragyan rover explored the lunar surface for several days.",
+          "original_token_count": 60,
+          "perturbed_token_count": 60,
+          "original_truncated": false,
+          "perturbed_truncated": false,
+          "sentence_diffs": [
+            {
+              "index": 0,
+              "text": "India launched Chandrayaan-2 on May 14, 2023.",
+              "status": "modified",
+              "original_text": "India launched Chandrayaan-3 on July 14, 2023."
+            },
+            {
+              "index": 1,
+              "text": "The spacecraft successfully landed on the Moon on August 23, 2023.",
+              "status": "unchanged",
+              "original_text": "The spacecraft successfully landed on the Moon on August 23, 2023."
+            },
+            {
+              "index": 2,
+              "text": "The mission was conducted by ISRO from Sriharikota.",
+              "status": "unchanged",
+              "original_text": "The mission was conducted by ISRO from Sriharikota."
+            },
+            {
+              "index": 3,
+              "text": "It demonstrated soft landing near the lunar south pole.",
+              "status": "unchanged",
+              "original_text": "It demonstrated soft landing near the lunar south pole."
+            },
+            {
+              "index": 4,
+              "text": "The Pragyan rover explored the lunar surface for several days.",
+              "status": "unchanged",
+              "original_text": "The Pragyan rover explored the lunar surface for several days."
+            }
+          ],
+          "prediction": {
+            "model_available": true,
+            "predicted_class": 1,
+            "predicted_label": "Supported",
+            "raw_confidence": 0.631818,
+            "calibrated_confidence": 0.579804,
+            "supported_probability": 0.631818,
+            "hallucinated_probability": 0.368182,
+            "calibrated_supported_probability": 0.579804,
+            "calibrated_hallucinated_probability": 0.420196,
+            "logits": [
+              -0.317585,
+              0.22244
+            ],
+            "temperature_applied": 1.6772661099928385,
+            "inference_time_ms": 536.16,
+            "token_count": 85,
+            "max_length": 512,
+            "truncated": false,
+            "model_identifier": "verifier_final",
+            "training_seed": "42",
+            "review_recommendation": "High Priority Review (Low Confidence)",
+            "confidence_disclaimer": "Model confidence represents a softmax classification probability score from the binary sequence classifier and does not independently establish factual correctness. Under degraded or irrelevant evidence, high confidence may still correspond to an incorrect prediction.",
+            "error_detail": null
+          },
+          "prediction_changed": false,
+          "confidence_diff": -0.066485
+        },
+        {
+          "condition": "contradiction_high",
+          "label": "Contradiction (High)",
+          "perturbation_type": "contradiction",
+          "severity": "high",
+          "modified_sentence_count": 3,
+          "modified_percentage": 60.0,
+          "perturbed_evidence": "India launched Chandrayaan-2 on April 3, 1993. The spacecraft successfully landed on the Moon on January 80, 1993. The mission was conducted by ISRO from Sriharikota. It demonstrated soft landing near the lunar south pole. Stellan Skarsgard rover explored the lunar surface for several days.",
+          "original_token_count": 60,
+          "perturbed_token_count": 62,
+          "original_truncated": false,
+          "perturbed_truncated": false,
+          "sentence_diffs": [
+            {
+              "index": 0,
+              "text": "India launched Chandrayaan-2 on April 3, 1993.",
+              "status": "modified",
+              "original_text": "India launched Chandrayaan-3 on July 14, 2023."
+            },
+            {
+              "index": 1,
+              "text": "The spacecraft successfully landed on the Moon on January 80, 1993.",
+              "status": "modified",
+              "original_text": "The spacecraft successfully landed on the Moon on August 23, 2023."
+            },
+            {
+              "index": 2,
+              "text": "The mission was conducted by ISRO from Sriharikota.",
+              "status": "unchanged",
+              "original_text": "The mission was conducted by ISRO from Sriharikota."
+            },
+            {
+              "index": 3,
+              "text": "It demonstrated soft landing near the lunar south pole.",
+              "status": "unchanged",
+              "original_text": "It demonstrated soft landing near the lunar south pole."
+            },
+            {
+              "index": 4,
+              "text": "Stellan Skarsgard rover explored the lunar surface for several days.",
+              "status": "modified",
+              "original_text": "The Pragyan rover explored the lunar surface for several days."
+            }
+          ],
+          "prediction": {
+            "model_available": true,
+            "predicted_class": 1,
+            "predicted_label": "Supported",
+            "raw_confidence": 0.590526,
+            "calibrated_confidence": 0.554358,
+            "supported_probability": 0.590526,
+            "hallucinated_probability": 0.409474,
+            "calibrated_supported_probability": 0.554358,
+            "calibrated_hallucinated_probability": 0.445642,
+            "logits": [
+              -0.218068,
+              0.148073
+            ],
+            "temperature_applied": 1.6772661099928385,
+            "inference_time_ms": 659.9,
+            "token_count": 87,
+            "max_length": 512,
+            "truncated": false,
+            "model_identifier": "verifier_final",
+            "training_seed": "42",
+            "review_recommendation": "High Priority Review (Low Confidence)",
+            "confidence_disclaimer": "Model confidence represents a softmax classification probability score from the binary sequence classifier and does not independently establish factual correctness. Under degraded or irrelevant evidence, high confidence may still correspond to an incorrect prediction.",
+            "error_detail": null
+          },
+          "prediction_changed": false,
+          "confidence_diff": -0.107777
+        },
+        {
+          "condition": "irrelevance_low",
+          "label": "Irrelevance (Low \u00b7 30%)",
+          "perturbation_type": "irrelevance",
+          "severity": "low",
+          "modified_sentence_count": 2,
+          "modified_percentage": 40.0,
+          "perturbed_evidence": "Bioluminescence in deep-sea organisms is predominantly produced by luciferin-luciferase enzymatic reactions. The spacecraft successfully landed on the Moon on August 23, 2023. The mission was conducted by ISRO from Sriharikota. It demonstrated soft landing near the lunar south pole. The Mariana Trench reaches a maximum known depth of approximately eleven kilometers at the Challenger Deep.",
+          "original_token_count": 60,
+          "perturbed_token_count": 74,
+          "original_truncated": false,
+          "perturbed_truncated": false,
+          "sentence_diffs": [
+            {
+              "index": 0,
+              "text": "Bioluminescence in deep-sea organisms is predominantly produced by luciferin-luciferase enzymatic reactions.",
+              "status": "inserted",
+              "original_text": "India launched Chandrayaan-3 on July 14, 2023."
+            },
+            {
+              "index": 1,
+              "text": "The spacecraft successfully landed on the Moon on August 23, 2023.",
+              "status": "unchanged",
+              "original_text": "The spacecraft successfully landed on the Moon on August 23, 2023."
+            },
+            {
+              "index": 2,
+              "text": "The mission was conducted by ISRO from Sriharikota.",
+              "status": "unchanged",
+              "original_text": "The mission was conducted by ISRO from Sriharikota."
+            },
+            {
+              "index": 3,
+              "text": "It demonstrated soft landing near the lunar south pole.",
+              "status": "unchanged",
+              "original_text": "It demonstrated soft landing near the lunar south pole."
+            },
+            {
+              "index": 4,
+              "text": "The Mariana Trench reaches a maximum known depth of approximately eleven kilometers at the Challenger Deep.",
+              "status": "inserted",
+              "original_text": "The Pragyan rover explored the lunar surface for several days."
+            }
+          ],
+          "prediction": {
+            "model_available": true,
+            "predicted_class": 1,
+            "predicted_label": "Supported",
+            "raw_confidence": 0.564104,
+            "calibrated_confidence": 0.538356,
+            "supported_probability": 0.564104,
+            "hallucinated_probability": 0.435896,
+            "calibrated_supported_probability": 0.538356,
+            "calibrated_hallucinated_probability": 0.461644,
+            "logits": [
+              -0.159098,
+              0.098739
+            ],
+            "temperature_applied": 1.6772661099928385,
+            "inference_time_ms": 736.99,
+            "token_count": 99,
+            "max_length": 512,
+            "truncated": false,
+            "model_identifier": "verifier_final",
+            "training_seed": "42",
+            "review_recommendation": "High Priority Review (Low Confidence)",
+            "confidence_disclaimer": "Model confidence represents a softmax classification probability score from the binary sequence classifier and does not independently establish factual correctness. Under degraded or irrelevant evidence, high confidence may still correspond to an incorrect prediction.",
+            "error_detail": null
+          },
+          "prediction_changed": false,
+          "confidence_diff": -0.134199
+        },
+        {
+          "condition": "irrelevance_medium",
+          "label": "Irrelevance (Medium \u00b7 50%)",
+          "perturbation_type": "irrelevance",
+          "severity": "medium",
+          "modified_sentence_count": 3,
+          "modified_percentage": 60.0,
+          "perturbed_evidence": "The Mariana Trench reaches a maximum known depth of approximately eleven kilometers at the Challenger Deep. The spacecraft successfully landed on the Moon on August 23, 2023. Gothic cathedrals often employ ribbed vaults and flying buttresses to distribute structural loads. It demonstrated soft landing near the lunar south pole. Dendrochronology is the scientific method of dating tree rings to analyze past environmental conditions.",
+          "original_token_count": 60,
+          "perturbed_token_count": 73,
+          "original_truncated": false,
+          "perturbed_truncated": false,
+          "sentence_diffs": [
+            {
+              "index": 0,
+              "text": "The Mariana Trench reaches a maximum known depth of approximately eleven kilometers at the Challenger Deep.",
+              "status": "inserted",
+              "original_text": "India launched Chandrayaan-3 on July 14, 2023."
+            },
+            {
+              "index": 1,
+              "text": "The spacecraft successfully landed on the Moon on August 23, 2023.",
+              "status": "unchanged",
+              "original_text": "The spacecraft successfully landed on the Moon on August 23, 2023."
+            },
+            {
+              "index": 2,
+              "text": "Gothic cathedrals often employ ribbed vaults and flying buttresses to distribute structural loads.",
+              "status": "inserted",
+              "original_text": "The mission was conducted by ISRO from Sriharikota."
+            },
+            {
+              "index": 3,
+              "text": "It demonstrated soft landing near the lunar south pole.",
+              "status": "unchanged",
+              "original_text": "It demonstrated soft landing near the lunar south pole."
+            },
+            {
+              "index": 4,
+              "text": "Dendrochronology is the scientific method of dating tree rings to analyze past environmental conditions.",
+              "status": "inserted",
+              "original_text": "The Pragyan rover explored the lunar surface for several days."
+            }
+          ],
+          "prediction": {
+            "model_available": true,
+            "predicted_class": 1,
+            "predicted_label": "Supported",
+            "raw_confidence": 0.583195,
+            "calibrated_confidence": 0.5499,
+            "supported_probability": 0.583195,
+            "hallucinated_probability": 0.416805,
+            "calibrated_supported_probability": 0.5499,
+            "calibrated_hallucinated_probability": 0.4501,
+            "logits": [
+              -0.210574,
+              0.125329
+            ],
+            "temperature_applied": 1.6772661099928385,
+            "inference_time_ms": 825.39,
+            "token_count": 98,
+            "max_length": 512,
+            "truncated": false,
+            "model_identifier": "verifier_final",
+            "training_seed": "42",
+            "review_recommendation": "High Priority Review (Low Confidence)",
+            "confidence_disclaimer": "Model confidence represents a softmax classification probability score from the binary sequence classifier and does not independently establish factual correctness. Under degraded or irrelevant evidence, high confidence may still correspond to an incorrect prediction.",
+            "error_detail": null
+          },
+          "prediction_changed": false,
+          "confidence_diff": -0.115108
+        },
+        {
+          "condition": "irrelevance_high",
+          "label": "Irrelevance (High \u00b7 70%)",
+          "perturbation_type": "irrelevance",
+          "severity": "high",
+          "modified_sentence_count": 4,
+          "modified_percentage": 80.0,
+          "perturbed_evidence": "Gothic cathedrals often employ ribbed vaults and flying buttresses to distribute structural loads. Bioluminescence in deep-sea organisms is predominantly produced by luciferin-luciferase enzymatic reactions. Basaltic lava flows typically exhibit low viscosity due to their relatively low silica content. It demonstrated soft landing near the lunar south pole. The Kuiper Belt extends from the orbit of Neptune to approximately fifty astronomical units from the Sun.",
+          "original_token_count": 60,
+          "perturbed_token_count": 81,
+          "original_truncated": false,
+          "perturbed_truncated": false,
+          "sentence_diffs": [
+            {
+              "index": 0,
+              "text": "Gothic cathedrals often employ ribbed vaults and flying buttresses to distribute structural loads.",
+              "status": "inserted",
+              "original_text": "India launched Chandrayaan-3 on July 14, 2023."
+            },
+            {
+              "index": 1,
+              "text": "Bioluminescence in deep-sea organisms is predominantly produced by luciferin-luciferase enzymatic reactions.",
+              "status": "inserted",
+              "original_text": "The spacecraft successfully landed on the Moon on August 23, 2023."
+            },
+            {
+              "index": 2,
+              "text": "Basaltic lava flows typically exhibit low viscosity due to their relatively low silica content.",
+              "status": "inserted",
+              "original_text": "The mission was conducted by ISRO from Sriharikota."
+            },
+            {
+              "index": 3,
+              "text": "It demonstrated soft landing near the lunar south pole.",
+              "status": "unchanged",
+              "original_text": "It demonstrated soft landing near the lunar south pole."
+            },
+            {
+              "index": 4,
+              "text": "The Kuiper Belt extends from the orbit of Neptune to approximately fifty astronomical units from the Sun.",
+              "status": "inserted",
+              "original_text": "The Pragyan rover explored the lunar surface for several days."
+            }
+          ],
+          "prediction": {
+            "model_available": true,
+            "predicted_class": 1,
+            "predicted_label": "Supported",
+            "raw_confidence": 0.567796,
+            "calibrated_confidence": 0.540581,
+            "supported_probability": 0.567796,
+            "hallucinated_probability": 0.432204,
+            "calibrated_supported_probability": 0.540581,
+            "calibrated_hallucinated_probability": 0.459419,
+            "logits": [
+              -0.171902,
+              0.100961
+            ],
+            "temperature_applied": 1.6772661099928385,
+            "inference_time_ms": 741.7,
+            "token_count": 106,
+            "max_length": 512,
+            "truncated": false,
+            "model_identifier": "verifier_final",
+            "training_seed": "42",
+            "review_recommendation": "High Priority Review (Low Confidence)",
+            "confidence_disclaimer": "Model confidence represents a softmax classification probability score from the binary sequence classifier and does not independently establish factual correctness. Under degraded or irrelevant evidence, high confidence may still correspond to an incorrect prediction.",
+            "error_detail": null
+          },
+          "prediction_changed": false,
+          "confidence_diff": -0.130507
+        }
+      ],
+      "note": "Executed using the exact perturbation operators from src/perturbations.py. Do not compute accuracy, Macro-F1, or ECE from a single input example."
+    }
+  }
+}

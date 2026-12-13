@@ -30,3 +30,8 @@ Thumbs.db
 *.swp
 .env
 !results/*.csv
+*.db
+*.sqlite
+*.sqlite3
+node_modules/
+frontend/dist/

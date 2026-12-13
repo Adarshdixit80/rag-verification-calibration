@@ -1,0 +1,125 @@
+{
+  "baseUrl": "http://127.0.0.1:5173",
+  "timestamp": "2026-12-12T21:51:42.693Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "routes": [
+    {
+      "route": "/",
+      "heading": "Overview Dashboard",
+      "status": "OK"
+    },
+    {
+      "route": "/verify",
+      "heading": "Live AI Verification",
+      "status": "OK"
+    },
+    {
+      "route": "/playground",
+      "heading": "Evidence Perturbation Playground",
+      "status": "OK"
+    },
+    {
+      "route": "/calibration",
+      "heading": "Calibration Lab & Temperature Scaling",
+      "status": "OK"
+    },
+    {
+      "route": "/reliability",
+      "heading": "Reliability Analysis & Diagrams",
+      "status": "OK"
+    },
+    {
+      "route": "/comparison",
+      "heading": "Model & Baseline Comparison",
+      "status": "OK"
+    },
+    {
+      "route": "/selective",
+      "heading": "Selective Prediction & Abstention Simulator",
+      "status": "OK"
+    },
+    {
+      "route": "/experiments",
+      "heading": "Experiment Results Explorer",
+      "status": "OK"
+    },
+    {
+      "route": "/history",
+      "heading": "Prediction History",
+      "status": "OK"
+    },
+    {
+      "route": "/paper",
+      "heading": "Research Paper",
+      "status": "OK"
+    },
+    {
+      "route": "/about",
+      "heading": "About VeriRAG",
+      "status": "OK"
+    },
+    {
+      "route": "/settings",
+      "heading": "Settings & Model Configuration",
+      "status": "OK"
+    }
+  ],
+  "interactions": [
+    {
+      "name": "Live Verification REAL inference",
+      "passed": true
+    },
+    {
+      "name": "Evidence Playground Run All 10 Conditions (LIVE)",
+      "passed": true
+    },
+    {
+      "name": "Archived PNG figures loaded",
+      "passed": true,
+      "detail": [
+        {
+          "alt": "Reliability Diagrams (Initial Run)",
+          "loaded": true,
+          "width": 2250
+        },
+        {
+          "alt": "Reliability Diagrams (3-Seed Experiment)",
+          "loaded": true,
+          "width": 2700
+        },
+        {
+          "alt": "Reliability Diagrams (All 10 Conditions)",
+          "loaded": true,
+          "width": 3750
+        }
+      ]
+    },
+    {
+      "name": "Faculty Research Demo modal",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "01_overview_desktop_light.png",
+    "02_live_verification_desktop_light.png",
+    "03_evidence_playground_desktop_light.png",
+    "04_calibration_lab_desktop_light.png",
+    "05_reliability_analysis_desktop_light.png",
+    "06_model_comparison_desktop_light.png",
+    "07_selective_prediction_desktop_light.png",
+    "08_experiment_results_desktop_light.png",
+    "09_prediction_history_desktop_light.png",
+    "10_research_paper_desktop_light.png",
+    "11_about_desktop_light.png",
+    "12_settings_desktop_light.png",
+    "02_live_verification_REAL_inference.png",
+    "03_evidence_playground_all10.png",
+    "13_faculty_demo_modal.png",
+    "01_overview_desktop_dark.png",
+    "01_overview_laptop_1366x768.png",
+    "01_overview_mobile_390x844.png",
+    "01_overview_mobile_menu.png"
+  ]
+}

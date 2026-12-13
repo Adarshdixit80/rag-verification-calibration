@@ -1,152 +1,54 @@
-# Calibration and Reliability of RAG Verification Systems under Evidence Perturbations
+# VeriRAG — RAG Verification & Reliability Analysis Platform
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+> **Verify the Evidence. Measure the Confidence.**  
+> Full-stack research platform accompanying *"Calibration and Reliability of RAG Verification Systems under Evidence Perturbations"* (Department of CSE (AI & ML), KIET Deemed to be University, Ghaziabad, India).
 
-## Abstract
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/) [![React 18](https://img.shields.io/badge/react-18-61dafb.svg)](https://react.dev/) [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
 
-Retrieval-Augmented Generation (RAG) systems rely on verification modules to
-flag unsupported or contradictory claims. Existing hallucination detectors
-report strong accuracy on benchmarks such as RAGTruth, but their calibration —
-whether a verifier's confidence actually tracks its correctness — is rarely
-examined, and almost never examined under degraded evidence. This project
-investigates a question prior work does not directly address: when a RAG
-verifier expresses confidence in an answer, how reliable is that confidence
-when the retrieved evidence itself is incomplete, contradictory, or
-irrelevant?
+## Core Features
+- **Overview Dashboard**: Live 3-seed metrics computed dynamically from archived RAGTruth predictions (`seed42`, `seed123`, `seed7`).
+- **Live Verification**: Real `microsoft/deberta-v3-base` binary verification (`[CLS] Evidence [SEP] Summary [SEP]`, max 512 tokens) with temperature scaling (`T = 1.6773`, seed 42 only).
+- **Evidence Perturbation Playground**: Exact deterministic operators from `src/perturbations.py` across all 10 conditions (Clean + Deletion/Contradiction/Irrelevance × Low/Medium/High) with CSV/JSON export.
+- **Multi-Model Consensus (`/consensus`)**: Live 3-model majority vote (`verifier_final`, `verifier_seed123`, `verifier_seed7`) + dynamic historical consensus reliability breakdown (unanimous vs. split, correct vs. incorrect unanimous).
+- **Calibration Lab & Reliability Analysis**: Interactive `softmax(logits / T)` explorer, 5/10/15-bin reliability diagrams (empty bins explicitly flagged), and unmodified archived PNG figures.
+- **Model Diagnostics (`/diagnostics`), Baseline Comparison, Selective Prediction, Experiment Results Explorer, Prediction History, Research Paper (`report/RAG-21.pdf`), & 10-Step Faculty Research Demo**.
 
-We build a controlled evidence-perturbation framework (three operator types —
-deletion, contradiction, irrelevance — at three severities each), fine-tune a
-DeBERTa-v3-base verifier on RAGTruth with a strictly leakage-free train/test
-split, and systematically measure accuracy, macro-F1, and Expected Calibration
-Error (ECE) across ten evaluation conditions. We find that deletion and
-contradiction perturbations degrade the verifier gracefully and roughly
-proportionally to severity, but irrelevance perturbation causes a
-disproportionate collapse in both accuracy and calibration. These findings are
-validated across three independent training seeds with bootstrap confidence
-intervals and significance tests, a majority-class baseline, an
-evidence-reliance ablation, a manual perturbation-label audit, and an
-evaluation of temperature scaling as a calibration fix — which improves
-calibration in every condition but does not close the gap between clean and
-irrelevance-perturbed evidence. A confidence-threshold (abstention) analysis
-further shows that raising the confidence threshold improves selective
-accuracy on clean evidence as expected, but is non-monotonic and unreliable
-under evidence irrelevance, with direct implications for the safety of
-confidence-based abstention in deployed RAG verification systems.
+## Key Research Results (RAGTruth CNN/DailyMail, n=582 test summaries, 97 articles)
+| Condition | 3-Seed Mean Acc | Mean Macro-F1 | Mean ECE | Consensus Acc | Consensus ECE (Maj. Prob) |
+|---|---:|---:|---:|---:|---:|
+| Clean Evidence | 0.6638 | 0.5817 | 0.0506 | **68.56%** | **0.0407** |
+| Irrelevance (Low · 30%) | 0.5069 | 0.4970 | 0.1806 | 50.86% | 0.1617 |
+| Irrelevance (Medium · 50%) | 0.4227 | 0.4224 | 0.2700 | 41.41% | 0.2669 |
+| Irrelevance (High · 70%) | 0.4450 | 0.4280 | 0.2457 | 43.64% | 0.2445 |
 
----
+*Unanimous 3/3 consensus does **not** guarantee correctness: 130/438 unanimous predictions on clean evidence and 273/461 under 50% irrelevance are incorrect.*
 
-## Project Structure
-
-```
-rag-verification-calibration/
-├── data/                  # Data loading scripts (no raw data files tracked)
-├── notebooks/             # Kaggle and Jupyter notebooks (full pipeline)
-├── report/                # Research paper draft, LaTeX source
-├── results/               # Experimental outcomes
-│   ├── figures/           # Generated calibration curves & plots
-│   ├── raw_logs/          # Raw run logs and inference traces
-│   └── tables/            # Formatted performance and ECE metric tables
-├── src/                   # Core research source code
-│   ├── __init__.py
-│   ├── calibration.py     # Calibration metrics (ECE, MCE, reliability diagrams, Platt/temperature scaling)
-│   ├── data_loader.py     # Dataset ingestion and preprocessing pipelines
-│   ├── evaluate.py        # End-to-end evaluation routines and reporting
-│   ├── perturbations.py   # Systematic evidence perturbation operators
-│   └── train_verifier.py  # Training and fine-tuning routines for verification models
-├── .gitignore
-├── README.md
-└── requirements.txt
-```
-
----
-
-## Setup Instructions
-
-### 1. Prerequisites
-
-- Python 3.10 or higher
-- (Optional) CUDA-compatible GPU for accelerated training and inference
-
-### 2. Environment Setup
-
+## Quick Start
 ```bash
-# On Linux/macOS
-python3 -m venv venv
-source venv/bin/activate
-
-# On Windows (PowerShell)
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-```
-
-### 3. Install Dependencies
-
-```bash
-pip install --upgrade pip
+# 1. Backend API (http://127.0.0.1:8000/docs)
+cd backend
 pip install -r requirements.txt
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+# 2. Frontend Dashboard (http://localhost:5173)
+cd frontend
+npm install
+npm run dev
+
+# 3. Optional: Download seed-123 & seed-7 checkpoints from Kaggle
+python scripts/download_kaggle_models.py
 ```
 
-### 4. Secrets
-
-Training and pushing results from a Kaggle notebook requires a `GITHUB_TOKEN`
-secret (Kaggle Add-ons → Secrets) with push access to this repository.
-
----
-
-## Pipeline Overview
-
-1. **Data Preparation**: load and label RAGTruth examples ([`src/data_loader.py`](src/data_loader.py)); the held-out test split is carved out *before* any training call to avoid train/test leakage.
-2. **Evidence Perturbation**: generate deletion, contradiction, and irrelevance perturbations at three severities ([`src/perturbations.py`](src/perturbations.py)).
-3. **Verifier Training**: fine-tune the DeBERTa-v3-base verifier, 3 independent seeds, checkpoint-safe cleanup callback ([`src/train_verifier.py`](src/train_verifier.py)).
-4. **Calibration**: ECE, Brier score, NLL, reliability diagrams, and temperature scaling ([`src/calibration.py`](src/calibration.py)).
-5. **Evaluation**: bootstrap confidence intervals, significance tests, evidence-reliance ablation, naive baselines, abstention analysis, and exported tables/figures ([`src/evaluate.py`](src/evaluate.py)).
-
-Full, reproducible, single-run notebooks are in [`notebooks/`](notebooks/).
-
----
-
-## Results
-
-All numbers below are from the leakage-free pipeline (test set strictly held
-out from training and checkpoint selection), three-seed mean ± std where
-applicable. Full per-condition tables are in [`results/`](results/).
-
-| Condition | Verifier Macro-F1 (mean ± std) | Majority-Class F1 |
-|---|---|---|
-| Clean | 0.5817 ± 0.0135 | 0.4289 |
-| Deletion (high) | 0.5240 ± 0.0228 | 0.4289 |
-| Contradiction (high) | 0.5747 ± 0.0192 | 0.4289 |
-| Irrelevance (low) | 0.4970 ± 0.0113 | 0.4289 |
-| Irrelevance (high) | 0.4280 ± 0.0119 | 0.4289 |
-
-**Key findings:**
-- Irrelevance perturbation causes a disproportionately sharp drop in both
-  accuracy and calibration compared to deletion or contradiction, even at low
-  severity (significant via bootstrap test, 95% CI excludes zero).
-- An evidence-reliance ablation (training with evidence blanked out) confirms
-  the verifier substantially relies on evidence content rather than
-  answer-side surface patterns alone.
-- Naive baselines (majority-class, TF–IDF cosine similarity) achieve higher
-  raw accuracy than the trained verifier but far lower macro-F1, illustrating
-  that accuracy is a misleading metric under this dataset's class imbalance.
-- Temperature scaling ($T = 1.677$) improves calibration (lower ECE) in every
-  condition, but does not close the relative gap between clean and
-  irrelevance-perturbed evidence.
-- Confidence-based abstention behaves as expected on clean evidence
-  (monotonically increasing selective accuracy with higher thresholds) but is
-  non-monotonic and unreliable under evidence irrelevance — a safety-relevant
-  finding for deployed RAG verification systems.
-
-See [`report/`](report/) for the full paper and discussion.
-
----
-
-## Citation
-
-```bibtex
-@misc{rag_verification_calibration,
-  title={Calibration and Reliability of RAG Verification Systems under Evidence Perturbations},
-  author={Dixit, Adarsh and Singh, Abhay Pratap and Rao, Ankush and Yadav, Aman and Singh, Akash},
-  year={2026}
-}
+Or use the all-in-one script in Git Bash / Linux / macOS:
+```bash
+./verirag.sh start
 ```
+
+## Deployment
+- **Backend**: Hugging Face Docker Space (`backend/Dockerfile`, port `7860`, `--workers 1`, `backend/README.md`).
+- **Frontend**: Vercel (`frontend/`, build `npm run build`, output `dist`, `frontend/vercel.json`, env `VITE_API_BASE_URL`).
+
+## Limitations
+- Trained on CNN/DailyMail news summarization; short synthetic factual QA pairs are out-of-distribution.
+- `model.safetensors` weights, raw RAGTruth JSONL datasets, `.env`, and SQLite DBs are excluded from GitHub.
+- Full documentation, viva Q&As, and audit reports are in `docs/` and repository root.
